@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+* {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.App {
+  background-color: white;
+}
+
+/* ===== Header ===== */
+.heading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  height: 80px;
+  z-index: 10;
+}
+
+/* PartSelect logo bigger */
+.ps-logo {
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Lily centered group */
+.lily-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lily-img {
+  height: 42px;
+  width: 42px;
+  object-fit: contain;
+}
+
+.lily-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.lily-name {
+  font-weight: 700;
+  color: #2f7f7b;
+  font-size: 15px;
+}
+
+.lily-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lily-dot {
+  width: 8px;
+  height: 8px;
+  background: #27ae60;
+  border-radius: 50%;
+}
+
+.lily-online {
+  color: #27ae60;
+  font-weight: 500;
+  font-size: 13px;
+}

@@ -1,0 +1,180 @@
+
+
+/* ---------- Base Card ---------- */
+.il-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    color: inherit;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  
+  /* Reset default element margins/bleed INSIDE cards & widgets */
+  .il-card *, .il-compat *, .il-install *, .il-attr *, .il-ts * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  
+  /* ---------- Generic stacked card (product_info.generic) ---------- */
+  .il-card--stack {
+    display: block;
+    padding: 8px 10px;         /* compact outer padding */
+    max-width: 480px;          /* narrower so it feels like a chat bubble */
+    width: 100%;
+  }
+  
+  .il-compact.il-card--stack { padding: 8px 10px; max-width: 480px; }
+  
+  /* First row: image + details */
+  .il-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .il-card-img {
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+  }
+  
+  /* Card text content */
+  .il-card-body { display: flex; flex-direction: column; gap: 2px; }
+  .il-card-title { font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .il-card-sub   { opacity: .9; font-size: 13px; line-height: 1.2; }
+  .il-card-meta  { opacity: .85; font-size: 11.5px; line-height: 1.15; display: flex; flex-wrap: wrap; gap: 4px; }
+  
+  /* ---------- Dividers & Sections ---------- */
+  .il-divider { height: 1px; background: #eee; margin: 4px 0; }
+  
+  .il-section { margin: 6px 0; }
+  .il-section--compact { margin: 4px 0; }
+  .il-section-title { font-weight: 600; margin-bottom: 2px; }
+  
+  /* ---------- Specs Grid (Part Info Details) ---------- */
+  .il-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr)); /* fixed 2 cols for symmetry */
+    gap: 4px 20px;     /* small row gap, modest column gap */
+    margin: 2px 0;     /* very small top/bottom */
+  }
+  .il-grid--compact { gap: 4px 16px; margin: 2px 0; }
+  .il-spec-key { font-weight: 600; }
+  
+  /* ---------- Typography Helpers ---------- */
+  .il-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .il-preline { white-space: pre-line; word-break: break-word; line-height: 1.33; }
+  
+  /* ---------- Buttons & Links ---------- */
+  .il-btn {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #111;
+    text-decoration: none;
+    font-size: 12.5px;
+    transition: background .2s;
+  }
+  .il-btn:hover { background: #f3f4f6; }
+  
+  .il-link { color: #2563eb; text-decoration: none; font-size: 13px; }
+  .il-link:hover { text-decoration: underline; }
+  
+  /* ---------- Pills & Badges ---------- */
+  .il-pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f5f5f5;
+    border: 1px solid #e5e7eb;
+    font-size: 11px;
+    margin-right: 4px;
+  }
+  .il-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: #f5f5f5;
+    font-size: 12px;
+  }
+  
+  /* ---------- Compact Lists ---------- */
+  .il-list {
+    margin: 0;
+    padding-left: 18px;
+    list-style-type: disc;   /* visible bullets */
+    line-height: 1.33;
+  }
+  .il-list li { margin-bottom: 6px; }
+  
+  /* ---------- Compatibility Widget ---------- */
+  .il-compat {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    max-width: 480px;
+  }
+  .il-compat.il-ok  { border-color: #22c55e; }
+  .il-compat.il-bad { border-color: #ef4444; }
+  .il-compat.il-dim { border-color: #ccc; opacity: .95; }
+  .il-compat-title { font-weight: 700; margin-bottom: 2px; }
+  .il-compat-sub   { opacity: .9; font-size: 13px; }
+  
+  /* ---------- Attribute Card (product_info.attribute) ---------- */
+  .il-attr {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    max-width: 480px;
+  }
+  .il-attr-key  { font-weight: 600; }
+  .il-attr-val  { font-variant-numeric: tabular-nums; }
+  .il-attr-units{ opacity: .7; font-size: 12px; }
+  .il-dim       { opacity: .6; }
+  
+  /* ---------- Install Widget ---------- */
+  .il-install {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 8px 10px;
+    max-width: 480px;
+  }
+  .il-install .il-card-title { font-weight: 700; font-size: 14px; }
+  .il-install .il-card-meta  { font-size: 12px; opacity: .85; }
+  
+  /* ---------- Troubleshooting Widget ---------- */
+  .il-ts {
+    background: #fff;         /* lives inside .il-card wrapper in renderer */
+    border: none;
+    padding: 0;
+    max-width: 100%;
+  }
+  .il-ts .il-card-title { font-weight: 600; margin-bottom: 2px; }
+  .il-ts .il-card-sub   { opacity: .85; margin-bottom: 4px; font-size: 13px; }
+  
+  /* ---------- Responsiveness ---------- */
+  @media (max-width: 480px) {
+    .il-card-img { width: 92px; height: 92px; }
+  
+    .il-card--stack,
+    .il-compat,
+    .il-attr,
+    .il-install {
+      max-width: 95%;
+      padding: 8px 9px;
+    }
+  
+    .il-card-title { font-size: 14.5px; }
+  }
+  

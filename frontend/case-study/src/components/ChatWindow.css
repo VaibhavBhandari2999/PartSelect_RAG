@@ -1,0 +1,274 @@
+@import "rsuite/dist/rsuite.css";
+
+/* --- centered chat area --- */
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  margin-top: 90px;
+  margin-bottom: 130px;
+  background: #ffffff;
+  overflow-y: auto;
+  width: 70%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- containers --- */
+.user-message-container { align-self: flex-end; }
+
+/* --- shared text --- */
+.message {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --- user bubble --- */
+.user-message {
+  display: inline-block;
+  background: #2f7f7b;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border-top-right-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  max-width: 90%;
+  min-width: 120px;
+}
+
+/* --- assistant full-width card --- */
+.assistant-message {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  color: #101418;
+  padding: 16px 18px;
+  border: 1px solid #e8ecef;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* subtle divider before assistant replies */
+.assistant-message::before {
+  content: "";
+  display: block;
+  border-top: 1px solid #eef2f5;
+  margin: 4px 0 12px 0;
+}
+
+/* --- centered input bar --- */
+.input-area {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 800px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e8ecef;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 22px;
+  border: 1px solid #d8dde2;
+  font-size: 14px;
+  outline: none;
+  background: #fbfcfd;
+}
+.input-area input:focus {
+  border-color: #2f7f7b;
+  box-shadow: 0 0 0 3px rgba(47,127,123,.15);
+}
+
+.send-button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 22px;
+  background: #2f7f7b;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .15s ease, transform .05s ease;
+}
+.send-button:hover { background:#276e6a; }
+.send-button:active { transform: translateY(1px); }
+
+.chat-note {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 800px;
+  text-align: center;
+  font-size: 12px;
+  color: #7a868f;
+  padding: 4px 0 8px;
+  background: #fff;
+  border-top: 1px solid #f0f3f5;
+  z-index: 1;
+}
+
+.typing {
+  color: #7a868f;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- quick intents --- */
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:72%;
+  max-width:920px;
+  margin: 4px auto 8px;
+}
+.chip{
+  padding:8px 10px;
+  border:1px solid #e8ecef;
+  border-radius:16px;
+  background:#fff;
+  font-size:12px;
+  cursor:pointer;
+}
+.chip:hover{ border-color:#2f7f7b; }
+.chip-cta{ background:#f7fbfb; border-color:#cfe6e4; }
+
+/* --- product card inside assistant replies --- */
+.ps-card{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  border:1px solid #e8ecef;
+  border-radius:10px;
+  background:#fff;
+}
+.ps-card img{
+  width:64px;
+  height:64px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.ps-card-body{ display:flex; flex-direction:column; gap:4px; }
+.ps-card-title{ font-weight:700; }
+.ps-card-meta, .ps-card-meta2{ color:#7a868f; font-size:12px; }
+.ps-card-btn{
+  align-self:flex-start;
+  padding:8px 10px;
+  border-radius:8px;
+  background:#2f7f7b;
+  color:#fff;
+  text-decoration:none;
+  font-size:12px;
+}
+.ps-card-btn:hover{ background:#276e6a; }
+
+/* Reset button */
+.reset-button {
+  padding: 12px 18px;
+  border-radius: 22px;
+  border: 1px solid #2f7f7b;
+  background: #ffffff;
+  color: #2f7f7b;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.reset-button:hover {
+  background: #f0f8f7;
+  border-color: #276e6a;
+}
+
+.reset-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+.reset-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+/* keep assistant bubbles left-aligned */
+.assistant-message-container {
+  display: flex;
+  justify-content: flex-start;
+}
+/* Keep default assistant bubbles intact */
+.assistant-message-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Card mode ONLY when a widget is inside the bubble */
+.messages-container .message.assistant-message:has(.il-card, .il-compat, .il-install, .il-attr, .il-ts) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;          /* <-- MAIN FIX */
+  width: auto !important;
+  max-width: 540px !important;
+  margin: 6px 0 6px 8px !important;
+}
+
+/* Remove any decorative line pseudo-element some themes add */
+.messages-container .message.assistant-message:has(.il-card, .il-compat, .il-install, .il-attr, .il-ts)::before {
+  content: none !important;
+}
+
+
+/* Markdown inside assistant bubble */
+.message.assistant-message .md {
+  white-space: normal;            /* override global .message { white-space: pre-wrap } */
+}
+
+.message.assistant-message .md h1,
+.message.assistant-message .md h2,
+.message.assistant-message .md h3 {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 6px 0 4px;
+}
+
+.message.assistant-message .md p {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+
+.message.assistant-message .md ul,
+.message.assistant-message .md ol {
+  margin: 6px 0 6px 18px;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.message.assistant-message .md li { margin-bottom: 2px; }
+.message.assistant-message .md strong { font-weight: 600; }
+.message.assistant-message .md a { color: #2563eb; text-decoration: none; }
+.message.assistant-message .md a:hover { text-decoration: underline; }
